@@ -10,7 +10,7 @@
 - [查看所有版本与更新说明](https://github.com/GHOSTLaycoo/ref-win-releases/releases)
 - [下载最新版本的 SHA-256 校验文件](https://github.com/GHOSTLaycoo/ref-win-releases/releases/latest/download/SHA256SUMS.txt)
 
-目前为预览版本。支持 Windows 10 / Windows 11，需要 .NET Framework 4.8。v0.6.15 在 x64 Windows 上内置简体中文和英语 OCR。
+目前为预览版本。支持 Windows 10 / Windows 11，需要 .NET Framework 4.8。v0.6.18 在 x64 Windows 上内置简体中文和英语 OCR。
 
 ## 运行
 
@@ -21,15 +21,16 @@
 ## 快速上手
 
 1. 按 **Ctrl + Alt + R** 开始标注，多显示器时先选择屏幕。
-2. 鼠标移到目标上单击添加编号；滚轮切换候选层级。也可按 **F / A / T** 使用框选、箭头与文字。
+2. 鼠标移到目标上单击添加编号，滚轮切换候选层级。也可按 **F / A / T** 使用框选、箭头与文字。
 3. 在面板中填写逐条要求和整体要求。
-4. 按 **Ctrl + Enter** 保存并复制合成 PNG，然后粘贴或上传到支持图片的 AI 客户端。
+4. 按 **Ctrl + Tab** 切换屏幕，所有屏幕共用编号和整体要求。删除或撤销最后一处标注后，再标注会接着现有最大编号往下排。
+5. 按 **Ctrl + Enter** 保存并复制图片。每块标注过的屏幕各生成一张带说明的 PNG。
 
 截图、OCR 和图片合成在本机完成。自动保存目录为 `%LOCALAPPDATA%\RefWindows\Captures`。
 
 ## 其他 OCR 语言
 
-Ref for Windows v0.6.15 在 x64 Windows 上内置简体中文和英语 OCR，可以离线识别中英混排的截图。其他语言使用 Windows 提供的 OCR 组件。若内置识别引擎无法启动，Ref 会尝试系统 OCR。
+Ref for Windows v0.6.18 在 x64 Windows 上内置简体中文和英语 OCR，可以离线识别中英混排的截图。其他语言使用 Windows 提供的 OCR 组件。若内置识别引擎无法启动，Ref 会尝试系统 OCR。
 
 1. Windows 11 打开 **设置 → 时间和语言 → 语言和区域**。Windows 10 打开 **设置 → 时间和语言 → 语言**。
 2. 在「首选语言」中选择「添加语言」，安装要识别的语言。可以保留原来的 Windows 显示语言。
@@ -51,13 +52,13 @@ Add-WindowsCapability -Online -Name 'Language.OCR~~~fr-FR~0.0.1.0'
 每个版本附带 `SHA256SUMS.txt`。在 PowerShell 中运行以下命令，将结果与校验文件比对：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\RefWindows-0.6.15.exe
+Get-FileHash -Algorithm SHA256 .\RefWindows-0.6.18.exe
 ```
 
 ## 更新与反馈
 
 当前采用手动更新：下载新版本，退出旧版后运行新 EXE。
 
-使用问题可以在本仓库 [Issues](https://github.com/GHOSTLaycoo/ref-win-releases/issues) 中反馈；开发与源码相关内容请前往[源码仓库](https://github.com/GHOSTLaycoo/Ref-w)。
+使用问题可以在本仓库 [Issues](https://github.com/GHOSTLaycoo/ref-win-releases/issues) 中反馈。
 
 Ref for Windows 是独立的 Windows 实现，交互灵感来自 [Ref for macOS](https://github.com/ddhjy/ref-releases)。
